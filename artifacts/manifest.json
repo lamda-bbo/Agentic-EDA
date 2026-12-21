@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "release_tag": "v1.0.0",
+  "scope": "14 final 2D full-chip designs (Section 4.2, Paper Table 3) (7 Nangate45 45nm + 7 ASAP7 7nm), all 0 DRC, 0/0 electrical DRV, Double CEC pass",
+  "design_count": 14,
+  "file_count": 28,
+  "designs": [
+    {
+      "id": "ng45-bp_fe",
+      "technology": "nangate45",
+      "node_nm": 45,
+      "design": "bp_fe",
+      "paper_table": "Table 3",
+      "submission": 2,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "ng45-bp_fe.def",
+          "asset": "ng45-bp_fe.def.gz",
+          "bytes": 27947837,
+          "sha256": "7e29b4531f09518cbc5404af71625ac99feed0e3b8210fceac4f029185a872bb",
+          "gzip_bytes": 3382257,
+          "gzip_sha256": "18bd5990589828357bd104b547f4bdf96aaa3a04564826e4e5ac3e677570f7b0"
+        },
+        "v": {
+          "filename": "ng45-bp_fe.v",
+          "asset": "ng45-bp_fe.v.gz",
+          "bytes": 3475045,
+          "sha256": "bbfb6cbcfcbf4190b4dfd7385509034f31809cae9d9d8c15c8c1b2de5fbef51f",
+          "gzip_bytes": 368960,
+          "gzip_sha256": "e6ea279ca3f93609a608718a143fbbfe72a5e01a1cb3d122637974f0d7daed85"
+        }
+      }
+    },
+    {
+      "id": "ng45-bp_be",
+      "technology": "nangate45",
+      "node_nm": 45,
+      "design": "bp_be",
+      "paper_table": "Table 3",
+      "submission": 3,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "ng45-bp_be.def",
+          "asset": "ng45-bp_be.def.gz",
+          "bytes": 48845746,
+          "sha256": "676fff39a59815a0d9b01ca24f594a751d0c5b16c0e3286f3a16145122e49ab6",
+          "gzip_bytes": 5971710,
+          "gzip_sha256": "61278f22ea3d854f87fa8e9ab998bd25d90073cafc720ee964790269437f0c08"
+        },
+        "v": {
+          "filename": "ng45-bp_be.v",
+          "asset": "ng45-bp_be.v.gz",
+          "bytes": 7317537,
+          "sha256": "bdfc7afa6fb85d2956554cb340fdbdf02a1dac04167e8cf8b5604f0dda42255c",
+          "gzip_bytes": 708597,
+          "gzip_sha256": "a65e9c641ebba5a99dbccd4fa7a1cdfa7585b366a355ca2d0d6e2c29044af6c0"
+        }
+      }
+    },
+    {
+      "id": "ng45-swerv_wrapper",
+      "technology": "nangate45",
+      "node_nm": 45,
+      "design": "swerv_wrapper",
+      "paper_table": "Table 3",
+      "submission": 2,
+      "selection_stage": "drv_closure_v2",
+      "files": {
+        "def": {
+          "filename": "ng45-swerv_wrapper.def",
+          "asset": "ng45-swerv_wrapper.def.gz",
+          "bytes": 134108907,
+          "sha256": "01539b62c693f7fb63030d0d592750e89969431795db89a64c01f09dfc989ea4",
+          "gzip_bytes": 15195238,
+          "gzip_sha256": "ce3588e57b176e77193bf544467773d716bdbb139b707dc1aec9f2554682a42b"
+        },
+        "v": {
+          "filename": "ng45-swerv_wrapper.v",
+          "asset": "ng45-swerv_wrapper.v.gz",
+          "bytes": 12874716,
+          "sha256": "42d7444beb7e30a0959dded08a32aaeea2815ced57b14c818f13677057001d9d",
+          "gzip_bytes": 1661054,
+          "gzip_sha256": "66eec34af91520a6d6fc403d9d18c36333f0219a67933d926df2f6acd96f12b8"
+        }
+      }
+    },
+    {
+      "id": "ng45-black_parrot",
+      "technology": "nangate45",
+      "node_nm": 45,
+      "design": "black_parrot",
+      "paper_table": "Table 3",
+      "submission": 1,
+      "selection_stage": "drv_closure_v2",
+      "files": {
+        "def": {
+          "filename": "ng45-black_parrot.def",
+          "asset": "ng45-black_parrot.def.gz",
+          "bytes": 165941923,
+          "sha256": "ea350b326dd8b115f730be1fd925478c8c2c75f9977dad6b767503bb4737e9b4",
+          "gzip_bytes": 18209226,
+          "gzip_sha256": "de624932bec69fb9d6fc0dd5c957d2c0afc61b5cc6c0135161dd95f3454be3f1"
+        },
+        "v": {
+          "filename": "ng45-black_parrot.v",
+          "asset": "ng45-black_parrot.v.gz",
+          "bytes": 20871504,
+          "sha256": "6993301efcae4a467d53ca31690b66f88046a8b09d974df4a7429fc0ce28f167",
+          "gzip_bytes": 2109618,
+          "gzip_sha256": "75c1b7dc50af833848b66556f629265eb1fbf8af28a698ea0fdd21e17ceefe2f"
+        }
+      }
+    },
+    {
+      "id": "ng45-bp_multi",
+      "technology": "nangate45",
+      "node_nm": 45,
+      "design": "bp_multi",
+      "paper_table": "Table 3",
+      "submission": 87,
+      "selection_stage": "native_0_0",
+      "files": {
+        "def": {
+          "filename": "ng45-bp_multi.def",
+          "asset": "ng45-bp_multi.def.gz",
+          "bytes": 103827156,
+          "sha256": "7c935ee386cde5607695216e92d24b7703d7ba769f3141724e11dbfdeb645053",
+          "gzip_bytes": 12360662,
+          "gzip_sha256": "438c12379add9f293b90d1f5806a6cb3a780b54cd1cb738ef305cae6c2324ad3"
+        },
+        "v": {
+          "filename": "ng45-bp_multi.v",
+          "asset": "ng45-bp_multi.v.gz",
+          "bytes": 18745530,
+          "sha256": "ed32c96c024efb81004b785f25d7725ec3981f318df5d002651c791744c51aa1",
+          "gzip_bytes": 1699468,
+          "gzip_sha256": "09bfdc272cba7ea9858155655cbd47d50ad3c051efd47c9966d609d95e53c854"
+        }
+      }
+    },
+    {
+      "id": "ng45-ariane133",
+      "technology": "nangate45",
+      "node_nm": 45,
+      "design": "ariane133",
+      "paper_table": "Table 3",
+      "submission": 1,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "ng45-ariane133.def",
+          "asset": "ng45-ariane133.def.gz",
+          "bytes": 172493483,
+          "sha256": "c1038d426c3349c980171b96f6982987ff166bf530a26391a5d8b904827568bf",
+          "gzip_bytes": 20663048,
+          "gzip_sha256": "d0be835a8621e1fe7062b872617c1d1a842c9ef66285dcb7e25be5a47e4a115b"
+        },
+        "v": {
+          "filename": "ng45-ariane133.v",
+          "asset": "ng45-ariane133.v.gz",
+          "bytes": 35049128,
+          "sha256": "7a7a62c270a9f24e5dc01c18ebcfa788b14f5a4a404ce8402f55757d20c462ed",
+          "gzip_bytes": 2457522,
+          "gzip_sha256": "c1d97426367298f3d7f7441f531781986863d445a6fbd182075ab9c790515da9"
+        }
+      }
+    },
+    {
+      "id": "ng45-ariane136",
+      "technology": "nangate45",
+      "node_nm": 45,
+      "design": "ariane136",
+      "paper_table": "Table 3",
+      "submission": 2,
+      "selection_stage": "drv_closure_v2",
+      "files": {
+        "def": {
+          "filename": "ng45-ariane136.def",
+          "asset": "ng45-ariane136.def.gz",
+          "bytes": 199358166,
+          "sha256": "38ea39c84e6c60dae3bb80630a159bb5928f5ed9169c895f143817fd988bc4a0",
+          "gzip_bytes": 22270126,
+          "gzip_sha256": "f23bb74f962830f79c980364c5c80daa03632b34e10b1a7ae0d6c2731f3c4320"
+        },
+        "v": {
+          "filename": "ng45-ariane136.v",
+          "asset": "ng45-ariane136.v.gz",
+          "bytes": 34835847,
+          "sha256": "a597e6c5baf25d8aaaf6c29d540ee6f92e7c886ff8f428c6bb69e44e5fd6902e",
+          "gzip_bytes": 2548505,
+          "gzip_sha256": "202c4d121c7a839216127e61bf30fd4a8eee9c94cea235ea519ba840ed8836d6"
+        }
+      }
+    },
+    {
+      "id": "asap7-bp_fe",
+      "technology": "asap7",
+      "node_nm": 7,
+      "design": "bp_fe",
+      "paper_table": "Table 3",
+      "submission": 48,
+      "selection_stage": "native_0_0",
+      "files": {
+        "def": {
+          "filename": "asap7-bp_fe.def",
+          "asset": "asap7-bp_fe.def.gz",
+          "bytes": 25175154,
+          "sha256": "d2cca032143147856f5eb5207fc6a83b0195f2032a1f766efd2b9af807dc3d9b",
+          "gzip_bytes": 3469869,
+          "gzip_sha256": "e4c4cd1fd51335ce489353408fb3ccad0c57f5e83661423defe19e9718d0e38c"
+        },
+        "v": {
+          "filename": "asap7-bp_fe.v",
+          "asset": "asap7-bp_fe.v.gz",
+          "bytes": 2570012,
+          "sha256": "e621d3230a8dc34c9ce7cd43d4bd564667a5e4660b2422d574aab4b957581975",
+          "gzip_bytes": 292332,
+          "gzip_sha256": "e7027381fb61804f75aaecc128ea85cae3b712942e27f746222ebda4f7539e17"
+        }
+      }
+    },
+    {
+      "id": "asap7-bp_be",
+      "technology": "asap7",
+      "node_nm": 7,
+      "design": "bp_be",
+      "paper_table": "Table 3",
+      "submission": 12,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "asap7-bp_be.def",
+          "asset": "asap7-bp_be.def.gz",
+          "bytes": 40401695,
+          "sha256": "291f4c8018ca0ab0c46dceba2d19169f3b8ac7955d0991cad52d82deb4a28604",
+          "gzip_bytes": 5632654,
+          "gzip_sha256": "de8f812a03afdd610599de5aafb7d82ae1e9121a8f9223e1466d43db47c44049"
+        },
+        "v": {
+          "filename": "asap7-bp_be.v",
+          "asset": "asap7-bp_be.v.gz",
+          "bytes": 4503720,
+          "sha256": "771c19304d4886dc49309b9fa5f4d201c999aad1c5ec2d06101b200688b1124f",
+          "gzip_bytes": 607854,
+          "gzip_sha256": "3daa6d6b4f37cb14207d5f6b673c46eb1abf3f40bb4500f3ec714e4ad171193a"
+        }
+      }
+    },
+    {
+      "id": "asap7-swerv_wrapper",
+      "technology": "asap7",
+      "node_nm": 7,
+      "design": "swerv_wrapper",
+      "paper_table": "Table 3",
+      "submission": 8,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "asap7-swerv_wrapper.def",
+          "asset": "asap7-swerv_wrapper.def.gz",
+          "bytes": 101976382,
+          "sha256": "32edd3c3a8c4c36de3b9e567d6c1f813f92e6199b39c1dbb74a5cd1a75e8ff2e",
+          "gzip_bytes": 15588462,
+          "gzip_sha256": "8f1130b3eb438abd8eda70cea1eb5e6a1bf6ccd9ed513f2fe48d3cf45ffa3770"
+        },
+        "v": {
+          "filename": "asap7-swerv_wrapper.v",
+          "asset": "asap7-swerv_wrapper.v.gz",
+          "bytes": 11375465,
+          "sha256": "44c0c0c9584b0b7d0879688583e6f0734f7c1ea1bd3c28b33a09ac294bb80221",
+          "gzip_bytes": 1387518,
+          "gzip_sha256": "4a96aeecd0ab4397653efc09eb6f2b2497e2a13ea6b3e88503b32ee7387f6e08"
+        }
+      }
+    },
+    {
+      "id": "asap7-black_parrot",
+      "technology": "asap7",
+      "node_nm": 7,
+      "design": "black_parrot",
+      "paper_table": "Table 3",
+      "submission": 27,
+      "selection_stage": "native_0_0",
+      "files": {
+        "def": {
+          "filename": "asap7-black_parrot.def",
+          "asset": "asap7-black_parrot.def.gz",
+          "bytes": 117674957,
+          "sha256": "79e6733b560efcc7faf76406587b8fb07dc3d4217ea35cf52c963604ce779689",
+          "gzip_bytes": 18194592,
+          "gzip_sha256": "9b6eae3493693e49137ed08a75849f2e2148e8463a6a3db677a923e81db5e05d"
+        },
+        "v": {
+          "filename": "asap7-black_parrot.v",
+          "asset": "asap7-black_parrot.v.gz",
+          "bytes": 12138604,
+          "sha256": "246861ca228243178fcad4206bb020e2cf3528cb50b273d3f6c892e765bf48f9",
+          "gzip_bytes": 1805155,
+          "gzip_sha256": "fc94aec7f3c98e3c1f22d77308860760f89e97d57ee3f7f674039efbaa3e16ca"
+        }
+      }
+    },
+    {
+      "id": "asap7-bp_multi",
+      "technology": "asap7",
+      "node_nm": 7,
+      "design": "bp_multi",
+      "paper_table": "Table 3",
+      "submission": 7,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "asap7-bp_multi.def",
+          "asset": "asap7-bp_multi.def.gz",
+          "bytes": 80735172,
+          "sha256": "e58f8968e4642bc2ed3ab9a808ca2a5b45f24a458ce621411ccc340353587e2d",
+          "gzip_bytes": 11393538,
+          "gzip_sha256": "638967970791c80e107f5a75a8c23d386fdb697a6b674b6b697fb9a4de228969"
+        },
+        "v": {
+          "filename": "asap7-bp_multi.v",
+          "asset": "asap7-bp_multi.v.gz",
+          "bytes": 8507143,
+          "sha256": "682568b5eedcfd977761920bc129272591fcbeeefad3f995a7aa91841947292d",
+          "gzip_bytes": 1211615,
+          "gzip_sha256": "df2fd8c15ecc463ccd63fbc6cfc4e5595d6d2767e817985d7464f37028cebd23"
+        }
+      }
+    },
+    {
+      "id": "asap7-ariane133",
+      "technology": "asap7",
+      "node_nm": 7,
+      "design": "ariane133",
+      "paper_table": "Table 3",
+      "submission": 8,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "asap7-ariane133.def",
+          "asset": "asap7-ariane133.def.gz",
+          "bytes": 136607422,
+          "sha256": "abb2e2e51bc0389589fd0c56e01a12a7d82d6cbac8a42fef8ffdb9930fef1dc7",
+          "gzip_bytes": 21174719,
+          "gzip_sha256": "923b478ebfc0aacb8bdb8d750159829ea0ea03c557bafb995bc6cf6f6be189b6"
+        },
+        "v": {
+          "filename": "asap7-ariane133.v",
+          "asset": "asap7-ariane133.v.gz",
+          "bytes": 18639860,
+          "sha256": "e0dba6bfcf03c04e38f62056dc6e80a4b2a63347e6cfaf9ae215214a554037e1",
+          "gzip_bytes": 2280624,
+          "gzip_sha256": "3683d08cc17844e78384185b201e1b46bcd57890add30ffa23a63988afe05d89"
+        }
+      }
+    },
+    {
+      "id": "asap7-ariane136",
+      "technology": "asap7",
+      "node_nm": 7,
+      "design": "ariane136",
+      "paper_table": "Table 3",
+      "submission": 8,
+      "selection_stage": "drv_closure",
+      "files": {
+        "def": {
+          "filename": "asap7-ariane136.def",
+          "asset": "asap7-ariane136.def.gz",
+          "bytes": 159762376,
+          "sha256": "af767aeed59d5f633c106881857fdee8e2b511ba55fa9112fa086dd11954b2ff",
+          "gzip_bytes": 23734319,
+          "gzip_sha256": "1d6d22a574bdeca7831e74c8c895ecd044ffd75977b0f7989807672a87f9bc97"
+        },
+        "v": {
+          "filename": "asap7-ariane136.v",
+          "asset": "asap7-ariane136.v.gz",
+          "bytes": 14401820,
+          "sha256": "32b69f96f04032fee198e1bc7e4123cd2248884af09497e0742c70ea6cc96788",
+          "gzip_bytes": 2150196,
+          "gzip_sha256": "6eae27c549be7cb2e4a017d87424e064db737185c132b6fb41bdfc3e096408d8"
+        }
+      }
+    }
+  ]
+}

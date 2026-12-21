@@ -1,0 +1,133 @@
+cff-version: 1.2.0
+message: "If you find Agentic EDA useful in your research, please cite our paper. Equal Contribution: Ming Chen, Chengrui Gao, Rong-Xi Tan, Peng Xie; Technical Lead: Rong-Xi Tan; Corresponding Authors: Ke Xue, Chao Qian."
+title: "LLM Agents Can Beat Commercial EDA Tool from Scratch"
+type: software
+license: MIT
+repository-code: "https://github.com/lamda-bbo/Agentic-EDA"
+url: "https://github.com/lamda-bbo/Agentic-EDA"
+keywords:
+  - electronic-design-automation
+  - physical-design
+  - place-and-route
+  - llm-agents
+  - recursive-self-improvement
+  - 3d-ic
+authors:
+  - family-names: "Chen"
+    given-names: "Ming"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Gao"
+    given-names: "Chengrui"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Tan"
+    given-names: "Rong-Xi"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Xie"
+    given-names: "Peng"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Chen"
+    given-names: "Ruo-Tong"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Lin"
+    given-names: "Xi"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Xu"
+    given-names: "Haoyuan"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Shang"
+    given-names: "Haopu"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Xu"
+    given-names: "Siyuan"
+    affiliation: "Huawei Noah's Ark Lab"
+  - family-names: "Yuan"
+    given-names: "Mingxuan"
+    affiliation: "Huawei Noah's Ark Lab"
+  - family-names: "Xue"
+    given-names: "Ke"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+  - family-names: "Qian"
+    given-names: "Chao"
+    affiliation: |-
+      State Key Laboratory of Novel Software Technology, Nanjing University, China
+      School of Artificial Intelligence, Nanjing University, China
+preferred-citation:
+  type: article
+  title: "LLM Agents Can Beat Commercial EDA Tool from Scratch"
+  year: 2026
+  url: "https://github.com/lamda-bbo/Agentic-EDA"
+  authors:
+    - family-names: "Chen"
+      given-names: "Ming"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Gao"
+      given-names: "Chengrui"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Tan"
+      given-names: "Rong-Xi"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Xie"
+      given-names: "Peng"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Chen"
+      given-names: "Ruo-Tong"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Lin"
+      given-names: "Xi"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Xu"
+      given-names: "Haoyuan"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Shang"
+      given-names: "Haopu"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Xu"
+      given-names: "Siyuan"
+      affiliation: "Huawei Noah's Ark Lab"
+    - family-names: "Yuan"
+      given-names: "Mingxuan"
+      affiliation: "Huawei Noah's Ark Lab"
+    - family-names: "Xue"
+      given-names: "Ke"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China
+    - family-names: "Qian"
+      given-names: "Chao"
+      affiliation: |-
+        State Key Laboratory of Novel Software Technology, Nanjing University, China
+        School of Artificial Intelligence, Nanjing University, China

@@ -1,0 +1,83 @@
+"""Delay budgeting for large designs with short clock periods."""
+import os
+
+
+def applies(db):
+    return db.period < 1.35
+
+
+def portfolio(db, profile):
+    # Convert absolute path delays in ns to setup slack thresholds.
+    # Avoid promoting every gate when the period is shorter than typical
+    # logic depths. Keep room for local work on the longest paths.
+    def budget(delay):
+        return round(db.period - delay, 6)
+
+    mid = sum(db.cfg.core_dbu[1::2]) / 2
+    side = 1 if sum(p.y-mid for p in db.ports.values()) <= 0 else -1
+    common = dict(
+        POST_LOADS=64, POST_RESERVE=budget(1.46), POST_EARLY=.12,
+        BALANCE_GUARD=budget(1.275), BALANCE_SLACK=budget(1.17), BALANCE_IO=.28,
+        BALANCE_RADIUS=11, BALANCE_REACH=20, BALANCE_CAP=.954, BALANCE_SPLIT=.99,
+        BALANCE_RECOVER=.62, LAST_BALANCE=.006, SPLIT_REACH=3, LAG_RADIUS=19,
+        LAG_OUT=.027,
+        AHEAD=0, ALIGN=0.51, ANNEX=0.12, ANNEX_GAP=0.017, ANNEX_Y=0.398,
+        AREA_COST=0.0046, ATT=1.45, BAND=0.23, BENEFIT=9.45, BR_CAP=77,
+        CAPTURE_GOAL=budget(1.449), CAPTURE_PINS=145, CENTER_RISK=0, CHANNEL=0.344,
+        CK_LOAD=16.7, CLOCKC=0.675, CLOCKR=0.398, COMMON_ROUNDS=6, CONE_AREA=0.002,
+        CONE_CHECKS=1350, CONE_LATENCY=0.05, CONE_MARGIN=budget(1.33), CONE_ROUNDS=4,
+        COUPLING=0.06, CROSS_HOLD=0.11, CSE=40, CUSHION=1.09, CUT_COST=0.595,
+        CUT_GAIN=0.011, CUT_MARGIN=budget(1.65), DECODE=17, DENSITY=0.913, DILATE=2.2,
+        DILATIONS=5, DIRECT_HOLD=0.065, DIV=0, EARLY_ATTRACT=0.12, EARLY_CSE=2000,
+        EARLY_SPLIT=budget(1.63), ECO=1, ECO_CHECKS=10, ECO_MARGIN=budget(1.85),
+        ELECTRIC=0.0015, ELEVATE=1, END_GUARDS=1, EXPONENT=0.015, FAST_FO=20,
+        FAST_LAUNCH=148, FAST_MARGIN=budget(1.35), FINAL=budget(1.47),
+        FINAL_LIMIT=0.975, FINAL_TREE=2, FINE=12, FLEX_PIN=1, FLOW_FORCE=4.15,
+        FLOW_REACH=40, FLOW_TARGET=0.907, GOAL=budget(1.48), GROUP=7,
+        GUARD=budget(1.4), GUIDE=1.53, HEAD=0.01, HIGH=2.52, HOLD_ROUNDS=30,
+        IDEAL_CAP=3.6, INERTIA=0.925, INFLATE=1.4, INIT=118, INITX=0, INITY=0.152*side,
+        INLET_HOLD=0.09, IN_WEIGHT=0.73, IO_CHECKS=0, ISOLATE_DATA=0,
+        KEEP=budget(1.36), LAG_BUDGET=0.00135, LAG_HOLD=0.113, LAG_LATENCY=0.285,
+        LAG_MIN=0.022, LAG_RESIDUAL=0.076, LAG_ROUNDS=4, LAG_SCALE=1.025,
+        LATE_ATTRACT=0.15, LATE_HOLD=0.079, LATE_ROUNDS=28, LATE_SPLIT=budget(1.506),
+        LAUNCH_GROUPS=12, LAUNCH_RESERVE=0.145, LAUNCH_THRESHOLD=budget(1.573),
+        LIGHT=budget(1.02), LOCAL_ASTAR=1.11, MARGIN=budget(1.5), MEM_DELAY=0.24,
+        MEM_GOAL=budget(1.522), MINGAIN=0.043, MIN_SAVE=0.013, MPULL=0.3,
+        OFFLOAD=0.114, OUTER=0, PADHOLD=0.073, PATCH=0.077, PATHS=2, PATH_CHECKS=215,
+        PATH_HOLD=0.09, PATH_WINDOW=0.18, PINS_COST=0.215, POISSON=0.011, POLISH=8,
+        POST_BRANCH=budget(1.08), POST_CHAIN=0.06, POST_CUT=3, POST_DEPTH=30,
+        POST_EXTRA=0.064, POST_HOLD=0.079, POST_MARGIN=budget(1.21), POST_MEMORY=0.12,
+        POST_SHARED=0.055, POST_FLOOR=budget(1.10), POST_GUARD=budget(1.46),
+        POST_CLEAN=146, POST_CLEAN_SLACK=budget(1.34), POST_CLEAN_HOLD=.14,
+        POST_DRIVE=2.65, TRIM_HOLD=.082, TRIM_MEMORY=.138,
+        TRIM_DEPTH=4, TRIM_SPAN=40, POST_REACH=75,
+        POST_PIN_LOAD=.74, POST_SPAN=245, TRIM_RESERVE=budget(1.36),
+        POST_SPLIT=2, POST_TRIM=.128, PRESPREAD=3, PRESSURE=1.045, PRETOLL=0.783,
+        PRE_SPLIT=3, PRICE=0.0019, PROJ=0.061, PROTECT=0, QUOTA=11200, READS=21,
+        RECHECK=budget(1.14), REFLOW=2, RELAX=315, RELIEF_QUEUE=1610,
+        RELIEVE_GAIN=0.007, RELIEVE_LENGTH=0.0002, RELIEVE_LIMIT=475,
+        RELIEVE_PRICE=0.0015, REMAP=2, REMAP_MARGIN=budget(2.1), RESERVE=budget(1.34),
+        REWRITE=155, ROOTS=1, RUDY=1.53, SELF=0.044, SETTLE=63, SHIFT=0.01,
+        SIBLING_HOLD=0.094, SKEW=0.46, SKEW_GUARD=0.208, SLEW=0.085, SLEW2=0.066,
+        SMOOTH=27, SMOOTH_ROWS=0.875, SPLIT_AREA=0.0019, STALL=34, STEPS=1375,
+        STRETCH=0.065, SURPLUS=0, SWAPS=0, SWITCH_COST=0.24, TARGET_LATE=budget(1.69),
+        TIMING=0.75, TOLL=0.802, TRIM_STEP=.041, URGENT=budget(1.5), VENT=13.5,
+        VIA_LENGTH=0.155, WEIGHT=1.21, WIDE=4, YSHIFT=-0.176*side)
+    # Vary the clock branch depth, fanout limits and memory spacing.
+    trials = [
+        dict(
+            FLOW_TARGET=0.905, LAUNCH_OFFSET=0.036, LEVELS_UP=4),
+        dict(
+            AREA_COST=0.0028, CAPTURE_PINS=183, DILATIONS=6, FAST_LAUNCH=195,
+            FLOW_FORCE=4.45, FLOW_TARGET=0.897, LAG_BUDGET=0.00175, LAG_SCALE=1.04,
+            LAUNCH_OFFSET=0.03, LAUNCH_RESERVE=0.15, LAUNCH_THRESHOLD=budget(1.531),
+            LEVELS_UP=5, PRETOLL=0.79, RANGE=7, REMAP_MARGIN=budget(1.93),
+            RESERVE=budget(1.39), SKEW=0.51, SKEW_GUARD=0.23, TOLL=0.812, VENT=16),
+        dict(
+            ANNEX=0.143, ANNEX_GAP=0.007, ANNEX_Y=0.41, BAND=0.19, CHANNEL=0.336,
+            DENSITY=0.945, DILATIONS=4, FINE=14, FLOW_FORCE=4.65, FLOW_TARGET=0.895,
+            HEAD=0.017, INFLATE=1.21, INIT=134, IN_WEIGHT=0.91, LAUNCH_OFFSET=0.036,
+            LEVELS_UP=4, POISSON=0.008, PRESPREAD=2, PRETOLL=0.79, TOLL=0.812),
+    ]
+    return [{**profile, **{k:v for k,v in {**common, **trial}.items()
+                           if k not in os.environ}} for trial in trials]

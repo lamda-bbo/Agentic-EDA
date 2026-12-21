@@ -1,0 +1,88 @@
+{
+  "table": "Table 5 (Continual EDA Tool Development, v1-v5)",
+  "snapshots": [
+    {
+      "version": "v1",
+      "files": 55,
+      "cpp_loc": 5016,
+      "swerv_zero_shot": "Fail (timeout)",
+      "ariane136_zero_shot_drc": 100000,
+      "bp_fe_zero_shot_s": 301.0,
+      "stage_design": "bp_fe",
+      "algorithmic_update": "Area-only density model",
+      "bp_fe_zero_shot_r1": true
+    },
+    {
+      "version": "v2",
+      "files": 83,
+      "cpp_loc": 7866,
+      "swerv_zero_shot": "38218 DRC",
+      "ariane136_zero_shot_drc": "Timeout",
+      "bp_fe_zero_shot_s": 194.0,
+      "stage_design": "bp_be",
+      "algorithmic_update": "Pin-density & routing demand",
+      "bp_fe_zero_shot_r1": true
+    },
+    {
+      "version": "v3",
+      "files": 102,
+      "cpp_loc": 9999,
+      "swerv_zero_shot": "24350 DRC",
+      "ariane136_zero_shot_drc": 33346,
+      "bp_fe_zero_shot_s": 184.8,
+      "stage_design": "black_parrot",
+      "algorithmic_update": "Congestion-aware Poisson spreading",
+      "bp_fe_zero_shot_r1": true
+    },
+    {
+      "version": "v4",
+      "files": 125,
+      "cpp_loc": 11817,
+      "swerv_zero_shot": "26682 DRC",
+      "ariane136_zero_shot_drc": 170,
+      "bp_fe_zero_shot_s": 193.0,
+      "stage_design": "ariane133",
+      "algorithmic_update": "Bus-driven SRAM macro banking",
+      "bp_fe_zero_shot_r1": true
+    },
+    {
+      "version": "v5",
+      "files": 135,
+      "cpp_loc": 12610,
+      "swerv_zero_shot": "26682 DRC",
+      "ariane136_zero_shot_drc": 170,
+      "bp_fe_zero_shot_s": 195.2,
+      "stage_design": "bp_multi",
+      "algorithmic_update": "Joint clock-skew scheduling",
+      "bp_fe_zero_shot_r1": true
+    }
+  ],
+  "v5_warm_start": {
+    "swerv_wrapper": {
+      "t_comm_min": 100.5,
+      "first_0drc_min": 52.8,
+      "first_r1_min": 154.4,
+      "best_setup_ns": 0.061,
+      "best_power_mw": 266.2,
+      "speedup_vs_comm_excl_prior_dev": 0.65
+    },
+    "ariane136": {
+      "t_comm_min": 130.2,
+      "first_0drc_min": 71.9,
+      "first_r1_min": 71.9,
+      "best_setup_ns": 0.174,
+      "best_power_mw": 271.7,
+      "speedup_vs_comm_excl_prior_dev": 1.81
+    }
+  },
+  "zero_shot_reference": {
+    "bp_fe": {
+      "t_comm_min": 44.0,
+      "v5_zero_shot_s": 195.2
+    }
+  },
+  "supplementary_notes": {
+    "ariane136_first_drv_clean_r1_min": 92.5,
+    "note": "In warm-start ariane136, submission #2 achieves R=1 at 71.9 min and submission #3 achieves 0/0 DRV + R=1 at 92.5 min."
+  }
+}

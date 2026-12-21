@@ -1,0 +1,243 @@
+{
+  "table": "Table 6 (Open-Weight Model Transfer)",
+  "cold_start_qualified": "0/10 (111 total submissions)",
+  "rows": [
+    {
+      "chip": "ariane136",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "harness": "DSH",
+      "regimen": "v5 Raw-Code",
+      "drc": 0,
+      "setup_ns": 0.028,
+      "power_mw": 274.8
+    },
+    {
+      "chip": "ariane136",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "harness": "DSH",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 0,
+      "setup_ns": 0.045,
+      "power_mw": 277.0
+    },
+    {
+      "chip": "ariane136",
+      "model": "MiniMax-M4",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 577,
+      "setup_ns": -0.386,
+      "power_mw": 298.4
+    },
+    {
+      "chip": "ariane136",
+      "model": "MiniMax-M4",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 0,
+      "setup_ns": 0.044,
+      "power_mw": 280.2
+    },
+    {
+      "chip": "ariane136",
+      "model": "Kimi-K3.1-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 0,
+      "setup_ns": -0.198,
+      "power_mw": 297.1
+    },
+    {
+      "chip": "ariane136",
+      "model": "Kimi-K3.1-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 0,
+      "setup_ns": -0.036,
+      "power_mw": 292.6
+    },
+    {
+      "chip": "ariane136",
+      "model": "MiMo-V2.6-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 0,
+      "setup_ns": -0.152,
+      "power_mw": 290.5
+    },
+    {
+      "chip": "ariane136",
+      "model": "MiMo-V2.6-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 0,
+      "setup_ns": -0.095,
+      "power_mw": 292.8
+    },
+    {
+      "chip": "ariane136",
+      "model": "Hy4",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 20,
+      "setup_ns": -0.383,
+      "power_mw": 298.4
+    },
+    {
+      "chip": "ariane136",
+      "model": "Hy4",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 0,
+      "setup_ns": -0.23,
+      "power_mw": 291.6
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "harness": "DSH",
+      "regimen": "v5 Raw-Code",
+      "drc": 81213,
+      "setup_ns": -0.945,
+      "power_mw": 284.1
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "harness": "DSH",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 45882,
+      "setup_ns": -0.268,
+      "power_mw": 274.1
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "MiniMax-M4",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 1135,
+      "setup_ns": -0.386,
+      "power_mw": 316.1
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "MiniMax-M4",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 0,
+      "setup_ns": 0.011,
+      "power_mw": 278.2
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "Kimi-K3.1-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 1079,
+      "setup_ns": -0.668,
+      "power_mw": 288.2
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "Kimi-K3.1-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 37670,
+      "setup_ns": -0.598,
+      "power_mw": 322.9
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "MiMo-V2.6-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 7471,
+      "setup_ns": -0.965,
+      "power_mw": 301.1
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "MiMo-V2.6-Pro",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 337,
+      "setup_ns": -0.797,
+      "power_mw": 299.1
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "Hy4",
+      "harness": "Claude Code",
+      "regimen": "v5 Raw-Code",
+      "drc": 2403,
+      "setup_ns": -1.113,
+      "power_mw": 288.2
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "Hy4",
+      "harness": "Claude Code",
+      "regimen": "v5 + 9.3KB Skill",
+      "drc": 1348,
+      "setup_ns": -0.271,
+      "power_mw": 299.8
+    }
+  ],
+  "reference_rows": [
+    {
+      "chip": "ariane136",
+      "model": "GPT-6.3-Astra (reference)",
+      "regimen": "v5 (4.0h)",
+      "drc": 0,
+      "setup_ns": 0.174,
+      "power_mw": 271.7
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "GPT-6.3-Astra (reference)",
+      "regimen": "v5 (4.0h)",
+      "drc": 0,
+      "setup_ns": 0.061,
+      "power_mw": 266.2
+    }
+  ],
+  "commercial_reference_rows": [
+    {
+      "chip": "ariane136",
+      "model": "Commercial flow",
+      "regimen": "reference",
+      "drc": 0,
+      "setup_ns": -0.108,
+      "power_mw": 280.5
+    },
+    {
+      "chip": "swerv_wrapper",
+      "model": "Commercial flow",
+      "regimen": "reference",
+      "drc": 0,
+      "setup_ns": 0.051,
+      "power_mw": 267.3
+    }
+  ],
+  "scoring_formula": "100 * W / 22 against 11 other entries across two designs (fewer DRC earns 1 point; if both DRC-free, higher setup slack and lower power each earn 0.5 point)",
+  "pooled_scores": {
+    "Tool Codebase + Skill": [
+      {"rank": 1, "method": "GPT-6.3-Astra", "pooled_score": 100.0},
+      {"rank": 2, "method": "MiniMax-M4", "pooled_score": 79.5},
+      {"rank": 3, "method": "Commercial flow", "pooled_score": 72.7},
+      {"rank": 4, "method": "MiMo-V2.6-Pro", "pooled_score": 56.8},
+      {"rank": 5, "method": "DeepSeek-V4.1-Flash-1214", "pooled_score": 47.7},
+      {"rank": 6, "method": "Hy4", "pooled_score": 38.6},
+      {"rank": 7, "method": "Kimi-K3.1-Pro", "pooled_score": 34.1}
+    ],
+    "Tool Codebase Only": [
+      {"rank": 1, "method": "GPT-6.3-Astra", "pooled_score": 100.0},
+      {"rank": 2, "method": "Commercial flow", "pooled_score": 72.7},
+      {"rank": 3, "method": "Kimi-K3.1-Pro", "pooled_score": 43.2},
+      {"rank": 4, "method": "DeepSeek-V4.1-Flash-1214", "pooled_score": 40.9},
+      {"rank": 5, "method": "MiMo-V2.6-Pro", "pooled_score": 36.4},
+      {"rank": 6, "method": "MiniMax-M4", "pooled_score": 27.3},
+      {"rank": 7, "method": "Hy4", "pooled_score": 22.7}
+    ]
+  }
+}

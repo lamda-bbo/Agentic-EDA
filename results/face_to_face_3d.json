@@ -1,0 +1,190 @@
+{
+  "table": "Table 8 (Face-to-Face 3D ICs under 14-Gate Passive-HB Protocol)",
+  "runs": [
+    {
+      "mode": "tool_assisted",
+      "design": "aes_cipher_top",
+      "t_clk_ns": 0.25,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -0.207,
+        "tns_setup_ns": -66.62,
+        "wns_hold_ns": 0.032,
+        "power_total_mw": 52.41225133,
+        "wl_nom_mm": 68.210876
+      },
+      "metrics_3d": {
+        "wns_setup_ns": -0.174,
+        "tns_setup_ns": -39.51,
+        "wns_hold_ns": 0.03,
+        "power_total_mw": 25.62604067,
+        "wl_nom_mm": 37.050243
+      },
+      "macros": 0,
+      "area_2d_um2": 3291,
+      "area_3d_per_die_um2": 1994
+    },
+    {
+      "mode": "tool_assisted",
+      "design": "ariane",
+      "t_clk_ns": 0.9,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -1.175,
+        "tns_setup_ns": -1011.9,
+        "wns_hold_ns": -0.024,
+        "power_total_mw": 237.76075182,
+        "wl_nom_mm": 1257.69959
+      },
+      "metrics_3d": {
+        "wns_setup_ns": -1.296,
+        "tns_setup_ns": -4398.6,
+        "wns_hold_ns": -0.004,
+        "power_total_mw": 246.44006039,
+        "wl_nom_mm": 787.90242
+      },
+      "macros": 37,
+      "area_2d_um2": 119218,
+      "area_3d_per_die_um2": 71647
+    },
+    {
+      "mode": "tool_assisted",
+      "design": "jpeg_encoder",
+      "t_clk_ns": 0.35,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -0.064,
+        "tns_setup_ns": -12.739,
+        "wns_hold_ns": 0.002,
+        "power_total_mw": 121.14387085,
+        "wl_nom_mm": 93.646764
+      },
+      "metrics_3d": {
+        "wns_setup_ns": -0.062,
+        "tns_setup_ns": -6.661,
+        "wns_hold_ns": 0.003,
+        "power_total_mw": 105.36704027,
+        "wl_nom_mm": 93.327701
+      },
+      "macros": 0,
+      "area_2d_um2": 6857,
+      "area_3d_per_die_um2": 4145
+    },
+    {
+      "mode": "tool_assisted",
+      "design": "riscv32i",
+      "t_clk_ns": 0.95,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -0.176,
+        "tns_setup_ns": -69.676,
+        "wns_hold_ns": 0.021,
+        "power_total_mw": 21.47198517,
+        "wl_nom_mm": 43.699803
+      },
+      "metrics_3d": {
+        "wns_setup_ns": -0.04,
+        "tns_setup_ns": -0.318,
+        "wns_hold_ns": 0.035,
+        "power_total_mw": 16.94944979,
+        "wl_nom_mm": 29.688074
+      },
+      "macros": 4,
+      "area_2d_um2": 4230,
+      "area_3d_per_die_um2": 2560
+    },
+    {
+      "mode": "tool_assisted",
+      "design": "swerv_wrapper",
+      "t_clk_ns": 1.6,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -0.567,
+        "tns_setup_ns": -61.608,
+        "wns_hold_ns": -0.112,
+        "power_total_mw": 73.89398732,
+        "wl_nom_mm": 1065.92152
+      },
+      "metrics_3d": {
+        "wns_setup_ns": 0.008,
+        "tns_setup_ns": 0.0,
+        "wns_hold_ns": 0.004,
+        "power_total_mw": 68.16581812,
+        "wl_nom_mm": 884.799866
+      },
+      "macros": 28,
+      "area_2d_um2": 88209,
+      "area_3d_per_die_um2": 52909
+    },
+    {
+      "mode": "from_scratch",
+      "design": "aes_cipher_top",
+      "t_clk_ns": 0.25,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -0.207,
+        "tns_setup_ns": -66.62,
+        "wns_hold_ns": 0.032,
+        "power_total_mw": 52.41225133,
+        "wl_nom_mm": 68.210876
+      },
+      "metrics_3d": {
+        "wns_setup_ns": -0.127,
+        "tns_setup_ns": -22.102,
+        "wns_hold_ns": 0.036,
+        "power_total_mw": 46.40196022,
+        "wl_nom_mm": 37.701937
+      },
+      "macros": 0,
+      "area_2d_um2": 3291,
+      "area_3d_per_die_um2": 1994
+    },
+    {
+      "mode": "from_scratch",
+      "design": "jpeg_encoder",
+      "t_clk_ns": 0.35,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -0.064,
+        "tns_setup_ns": -12.739,
+        "wns_hold_ns": 0.002,
+        "power_total_mw": 121.14387085,
+        "wl_nom_mm": 93.646764
+      },
+      "metrics_3d": {
+        "wns_setup_ns": -0.073,
+        "tns_setup_ns": -18.392,
+        "wns_hold_ns": 0.008,
+        "power_total_mw": 122.5037478,
+        "wl_nom_mm": 85.515922
+      },
+      "macros": 0,
+      "area_2d_um2": 6857,
+      "area_3d_per_die_um2": 4145
+    },
+    {
+      "mode": "from_scratch",
+      "design": "riscv32i",
+      "t_clk_ns": 0.95,
+      "all_14_gates_pass": true,
+      "ref_2d": {
+        "wns_setup_ns": -0.176,
+        "tns_setup_ns": -69.676,
+        "wns_hold_ns": 0.021,
+        "power_total_mw": 21.47198517,
+        "wl_nom_mm": 43.699803
+      },
+      "metrics_3d": {
+        "wns_setup_ns": -0.21,
+        "tns_setup_ns": -92.408,
+        "wns_hold_ns": 0.036,
+        "power_total_mw": 16.99899684,
+        "wl_nom_mm": 34.6361
+      },
+      "macros": 4,
+      "area_2d_um2": 4230,
+      "area_3d_per_die_um2": 2560
+    }
+  ],
+  "criterion_note": "R_2D = 1 requires all 14 verification gates, non-inferiority vs. commercial 2D on setup WNS, setup TNS, total power, and rWL, plus hold WNS >= 0."
+}

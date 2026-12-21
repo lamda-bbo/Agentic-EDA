@@ -1,0 +1,27 @@
+# Section 4.4 Commercial Baseline Tuning Sweep Profiles (12 extreme configurations + 4 baselines)
+# Commercial execution templates are intentionally abstracted behind SignoffBackend.
+designs:
+  - ariane133
+  - bp_multi
+
+netlist_variants:
+  - original_orfs
+  - agent_rewritten
+
+profiles:
+  - name: default_baseline
+    objective: balanced
+    notes: Standard reference flow configuration
+  - name: extreme_timing
+    objective: setup_timing
+    notes: Maximum timing effort, aggressive useful skew and sizing
+  - name: extreme_pwr_area
+    objective: power_and_area
+    notes: High power/area recovery effort
+  - name: extreme_wl_cong
+    objective: wirelength_and_congestion
+    notes: High congestion and wirelength reduction effort
+
+disclosure:
+  - "All 12 extreme commercial sweep controls (Sec. 4.4; Fig. 4(a) displays the bp_multi subset alongside the default baseline) returned qualified=False because exported DEF omitted explicit VDD/VSS ports (2/12 also had non-zero DRC)."
+  - "Extracted PPA and Double CEC metrics are compared transparently while preserving failed qualification flags."

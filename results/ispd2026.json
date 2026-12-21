@@ -1,0 +1,177 @@
+{
+  "table": "Table 7 (ISPD 2026 Post-Contest Evaluation)",
+  "wins_vs_winning_team": "12/12",
+  "all_12_designs": [
+    {
+      "design": "aes_cipher_top",
+      "split": "public",
+      "weight": 1.0,
+      "openroad_rsz": 78.07,
+      "winning_team": 123.17,
+      "ours_raw": 128.23632,
+      "ours_weighted": 128.23632,
+      "beats_winning_team": true
+    },
+    {
+      "design": "aes_cipher_top_v2",
+      "split": "public",
+      "weight": 1.0,
+      "openroad_rsz": 57.51,
+      "winning_team": 120.48,
+      "ours_raw": 129.304651,
+      "ours_weighted": 129.304651,
+      "beats_winning_team": true
+    },
+    {
+      "design": "ariane",
+      "split": "public",
+      "weight": 1.2,
+      "openroad_rsz": 89.81,
+      "winning_team": 94.33,
+      "ours_raw": 97.974534,
+      "ours_weighted": 117.569441,
+      "beats_winning_team": true
+    },
+    {
+      "design": "ariane_v2",
+      "split": "public",
+      "weight": 1.2,
+      "openroad_rsz": 75.06,
+      "winning_team": 88.39,
+      "ours_raw": 91.584182,
+      "ours_weighted": 109.901018,
+      "beats_winning_team": true
+    },
+    {
+      "design": "bsg_chip",
+      "split": "public",
+      "weight": 1.5,
+      "openroad_rsz": 70.2,
+      "winning_team": 88.55,
+      "ours_raw": 100.173324,
+      "ours_weighted": 150.259987,
+      "beats_winning_team": true
+    },
+    {
+      "design": "bsg_chip_v2",
+      "split": "public",
+      "weight": 1.5,
+      "openroad_rsz": 76.6,
+      "winning_team": 93.06,
+      "ours_raw": 100.257492,
+      "ours_weighted": 150.386238,
+      "beats_winning_team": true
+    },
+    {
+      "design": "jpeg_encoder",
+      "split": "public",
+      "weight": 1.0,
+      "openroad_rsz": 97.74,
+      "winning_team": 145.62,
+      "ours_raw": 148.287318,
+      "ours_weighted": 148.287318,
+      "beats_winning_team": true
+    },
+    {
+      "design": "jpeg_encoder_v2",
+      "split": "public",
+      "weight": 1.0,
+      "openroad_rsz": 91.22,
+      "winning_team": 138.14,
+      "ours_raw": 143.416489,
+      "ours_weighted": 143.416489,
+      "beats_winning_team": true
+    },
+    {
+      "design": "ariane_h1",
+      "split": "hidden",
+      "weight": 1.2,
+      "openroad_rsz": 67.97,
+      "winning_team": 75.08,
+      "ours_raw": 86.158212,
+      "ours_weighted": 103.389854,
+      "beats_winning_team": true
+    },
+    {
+      "design": "ariane_h2",
+      "split": "hidden",
+      "weight": 1.2,
+      "openroad_rsz": 54.3,
+      "winning_team": 73.45,
+      "ours_raw": 92.080437,
+      "ours_weighted": 110.496524,
+      "beats_winning_team": true
+    },
+    {
+      "design": "bsg_chip_h1",
+      "split": "hidden",
+      "weight": 1.5,
+      "openroad_rsz": 68.34,
+      "winning_team": 77.62,
+      "ours_raw": 85.188014,
+      "ours_weighted": 127.782021,
+      "beats_winning_team": true
+    },
+    {
+      "design": "bsg_chip_h2",
+      "split": "hidden",
+      "weight": 1.5,
+      "openroad_rsz": 77.15,
+      "winning_team": 82.86,
+      "ours_raw": 93.277139,
+      "ours_weighted": 139.915708,
+      "beats_winning_team": true
+    }
+  ],
+  "public_8_weighted": {
+    "openroad_rsz": 742.58,
+    "winning_team": 1019.09,
+    "ours": 1077.36,
+    "ours_exact": 1077.361462,
+    "margin": 58.27
+  },
+  "hidden_4_raw": [
+    {
+      "design": "ariane_h1",
+      "openroad_rsz": 67.97,
+      "winning_team": 75.08,
+      "ours": 86.16,
+      "margin": 11.08
+    },
+    {
+      "design": "ariane_h2",
+      "openroad_rsz": 54.3,
+      "winning_team": 73.45,
+      "ours": 92.08,
+      "margin": 18.63
+    },
+    {
+      "design": "bsg_chip_h1",
+      "openroad_rsz": 68.34,
+      "winning_team": 77.62,
+      "ours": 85.19,
+      "margin": 7.57
+    },
+    {
+      "design": "bsg_chip_h2",
+      "openroad_rsz": 77.15,
+      "winning_team": 82.86,
+      "ours": 93.28,
+      "margin": 10.42
+    }
+  ],
+  "hidden_4_weighted": {
+    "openroad_rsz": 364.97,
+    "winning_team": 418.97,
+    "ours": 481.58,
+    "ours_exact": 481.584107,
+    "margin": 62.61
+  },
+  "total_12_weighted": {
+    "openroad_rsz": 1107.55,
+    "winning_team": 1438.06,
+    "ours": 1558.95,
+    "ours_exact": 1558.945569,
+    "margin": 120.89
+  }
+}
