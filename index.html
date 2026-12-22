@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentic EDA from Scratch</title>
+  <meta name="description" content="LLM Agents Can Beat Commercial EDA Tool from Scratch — full-chip physical design from an empty directory, RSI scaffold accumulation, and transfer to open-weight models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+  <!-- Glassmorphic Minimalist Nav -->
+  <header class="topnav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Agentic EDA from Scratch</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#from-scratch">From Scratch</a>
+        <a href="#rsi">RSI</a>
+        <a href="#transfer">Open-Weight</a>
+        <a href="#frontier">Contest &amp; 3D</a>
+        <a href="#takeaways">Takeaways</a>
+      </nav>
+      <div class="nav-right">
+        <a class="nav-link-ext" href="https://github.com/lamda-bbo/Agentic-EDA" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-pill" href="https://github.com/lamda-bbo/Agentic-EDA/blob/main/paper/Agentic-EDA.pdf" target="_blank" rel="noopener">Paper &nearr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================== -->
+    <!-- KEYNOTE HERO                                                        -->
+    <!-- =================================================================== -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-affil-bar" aria-label="Affiliations">
+          <span class="affil-brand">
+            <img src="assets/logos/nju_dark.svg" alt="Nanjing University" class="affil-logo affil-logo-nju" />
+            <span>Nanjing University</span>
+          </span>
+          <span class="affil-sep" aria-hidden="true"></span>
+          <span class="affil-brand">
+            <img src="assets/logos/lamda_dark.png" alt="LAMDA" class="affil-logo affil-logo-lamda" />
+          </span>
+          <span class="affil-sep" aria-hidden="true"></span>
+          <span class="affil-brand">
+            <img src="assets/logos/huawei_dark.svg" alt="Huawei Noah's Ark Lab" class="affil-logo affil-logo-hw" />
+            <span>Huawei Noah&rsquo;s Ark Lab</span>
+          </span>
+        </div>
+        <h1 class="hero-title">Agentic EDA from Scratch</h1>
+        <p class="hero-subtitle">LLM Agents Can Beat Commercial EDA Tool from Scratch.</p>
+        <p class="hero-desc">
+          Starting from an empty directory with only a C++ compiler and independent signoff feedback,
+          an LLM agent builds full-chip physical design tools that outperform closed-source commercial EDA software across all 14 design&ndash;node pairs,
+          accumulates experience via Recursive Self-Improvement (RSI), and transfers that capability to open-weight models.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-light" href="https://github.com/lamda-bbo/Agentic-EDA/blob/main/paper/Agentic-EDA.pdf" target="_blank" rel="noopener">Read Paper &nearr;</a>
+          <a class="btn btn-glass" href="https://github.com/lamda-bbo/Agentic-EDA" target="_blank" rel="noopener">Code &amp; 42 Layouts &nearr;</a>
+          <button class="btn btn-ghost" id="hero-copy-bib" type="button">Copy BibTeX</button>
+        </div>
+
+        <!-- Keynote Typographic Stats Strip -->
+        <div class="hero-stats">
+          <div class="hstat">
+            <div class="hstat-num">14<span class="hstat-dim">/14</span></div>
+            <div class="hstat-label">Full-Chip 2D Wins</div>
+            <div class="hstat-sub">Beats Commercial &amp; OpenROAD on all 5 PPA metrics at 45 nm &amp; 7 nm</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">1.81<span class="hstat-accent">&times;</span></div>
+            <div class="hstat-label">RSI Warm-Start Speedup</div>
+            <div class="hstat-sub">Closes unseen ariane136 in 71.9 min vs. 130.2 min commercial</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">5<span class="hstat-dim">/5</span></div>
+            <div class="hstat-label">Open-Weight 0-DRC</div>
+            <div class="hstat-sub">From zero legal layouts to matching commercial via scaffold transfer</div>
+          </div>
+          <div class="hstat">
+            <div class="hstat-num">12<span class="hstat-dim">/12</span></div>
+            <div class="hstat-label">ISPD 2026 Sweep</div>
+            <div class="hstat-sub">Single 8 h optimizer beats human winner on public &amp; 1.5M-cell hidden tests</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 01 · FROM SCRATCH BEATS COMMERCIAL & MATURE EDA TOOLS               -->
+    <!-- =================================================================== -->
+    <section id="from-scratch" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num">01 &mdash; FROM-SCRATCH SYNTHESIS</div>
+          <h2>Writing the tool from scratch beats both commercial software and operating mature engines.</h2>
+          <p>
+            No Tcl wrappers. No legacy EDA engine. Across seven RISC-V chips at 45 nm and 7 nm, the agent writes a compact unified C++ binary from zero
+            and beats both OpenROAD and a leading commercial flow on setup timing, hold timing, power, area, and wirelength&mdash;with 0 DRC and Double CEC verified.
+          </p>
+        </div>
+
+        <!-- ECharts #1: 14-Pair Interactive Benchmark -->
+        <div class="panel">
+          <div class="panel-top">
+            <div>
+              <div class="panel-kicker">14 DESIGN&ndash;NODE PAIRS &middot; INTERACTIVE COMPARISON</div>
+              <h3 class="panel-title" id="c1-title">Setup WNS: Ours vs. Commercial Flow (Nangate45 &middot; 45 nm)</h3>
+            </div>
+            <div class="controls-row">
+              <div class="seg" id="c1-node-toggle">
+                <button class="seg-btn active" data-node="ng45">45 nm</button>
+                <button class="seg-btn" data-node="asap7">7 nm</button>
+              </div>
+              <div class="seg" id="c1-metric-toggle">
+                <button class="seg-btn active" data-metric="setup">Setup WNS</button>
+                <button class="seg-btn" data-metric="pwr">Power Cut</button>
+                <button class="seg-btn" data-metric="rwl">Wirelength Cut</button>
+              </div>
+            </div>
+          </div>
+          <div id="chart-ppa" class="echart-box" style="height:340px;"></div>
+          <div class="panel-foot">Click any bar to inspect that chip&rsquo;s 3-way silicon die layouts below.</div>
+        </div>
+
+        <!-- Silicon Die Gallery (42 Real Layouts) -->
+        <div class="gallery-block">
+          <div class="gallery-bar">
+            <div class="gallery-meta">
+              <span class="gallery-chip" id="pl-title">ariane136</span>
+              <span class="meta-dot">&middot;</span>
+              <span class="meta-text" id="pl-macros">136 SRAM macros</span>
+              <span class="meta-dot">&middot;</span>
+              <span class="meta-text accent-text" id="pl-node-badge">Nangate45 &middot; 45 nm</span>
+            </div>
+            <div class="controls-row">
+              <div class="seg" id="node-toggle">
+                <button class="seg-btn active" data-node="ng45">45 nm</button>
+                <button class="seg-btn" data-node="asap7">7 nm</button>
+              </div>
+              <div class="pill-row" id="design-pills"></div>
+            </div>
+          </div>
+
+          <div class="die-trio">
+            <div class="die-frame">
+              <div class="die-label">
+                <span>OpenROAD</span>
+                <span class="muted">Open-Source</span>
+              </div>
+              <div class="die-mat"><img id="img-or" alt="OpenROAD die layout" /></div>
+            </div>
+            <div class="die-frame">
+              <div class="die-label">
+                <span>Commercial Flow</span>
+                <span class="muted">Industry Baseline</span>
+              </div>
+              <div class="die-mat"><img id="img-comm" alt="Commercial die layout" /></div>
+            </div>
+            <div class="die-frame die-frame-ours">
+              <div class="die-label">
+                <span>Ours (From Scratch)</span>
+                <span class="emerald">0 DRC &middot; 5/5 PPA Win</span>
+              </div>
+              <div class="die-mat"><img id="img-ours" alt="Agent-developed die layout" /></div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Flow</th>
+                  <th class="num">Setup WNS (ns)</th>
+                  <th class="num">Hold WNS (ns)</th>
+                  <th class="num">Power (mW)</th>
+                  <th class="num">Cell Area (&mu;m&sup2;)</th>
+                  <th class="num">rWL (mm)</th>
+                  <th class="num">DRC / Cap / Tran</th>
+                </tr>
+              </thead>
+              <tbody id="ppa-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Emergent Floorplan Spotlight -->
+          <div class="spotlight-split">
+            <div class="spotlight-text">
+              <div class="panel-kicker">EMERGENT HARDWARE INSIGHT</div>
+              <h3>Bus-Aligned Cache Banking on ariane136</h3>
+              <p>
+                Independently at both 45 nm and 7 nm, the agent&rsquo;s self-written tool packs all 136 SRAM macros into a unified band adjacent to compact standard-cell logic,
+                aligning the eight SRAMs sharing bits 32&ndash;47 of the data-cache write bus across a shared routing channel. Neither OpenROAD nor the commercial flow discovers this layout.
+              </p>
+            </div>
+            <div class="spotlight-media spotlight-pair">
+              <figure>
+                <img src="assets/fig_ariane_cache_ng45.svg" alt="ariane136 cache banking at Nangate45 (45 nm)" loading="lazy" />
+                <figcaption>Nangate45 &middot; 45 nm</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/fig_ariane_cache_asap7.svg" alt="ariane136 cache banking at ASAP7 (7 nm)" loading="lazy" />
+                <figcaption>ASAP7 &middot; 7 nm</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why From-Scratch Wins: Key Numbers + 70-Submission Evolution ECharts -->
+        <div class="why-grid">
+          <div class="why-stats">
+            <div class="panel-kicker">WHY FROM SCRATCH BEATS OPERATING OPENROAD</div>
+            <h3>Owning the C++ binary unlocks sub-minute feedback and shift-left co-optimization.</h3>
+            <p class="why-desc">
+              Even with full C++20 write access to OpenROAD on ariane136 (8 h), the agent stays in slow Tcl scripts (&gt;30 min/run). Its own compact C++ tool runs incremental reroutes in seconds and feeds detailed-route congestion directly back into placement.
+            </p>
+            <div class="metric-list">
+              <div class="m-item">
+                <div class="m-val">42 <span class="m-vs">vs. 11</span></div>
+                <div class="m-lbl">PPA evaluations in 8 h (3.8&times; iteration throughput)</div>
+              </div>
+              <div class="m-item">
+                <div class="m-val">1.95<span class="hstat-accent">&times;</span></div>
+                <div class="m-lbl">Hypervolume over Agent+OpenROAD (+678 ps WNS, &minus;4.7 mW)</div>
+              </div>
+              <div class="m-item">
+                <div class="m-val">1.56<span class="hstat-accent">&times;</span></div>
+                <div class="m-lbl">Hypervolume over 12 high-effort commercial sweeps (also wins with locked resynthesis)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel evo-panel">
+            <div class="panel-top" style="margin-bottom:8px;">
+              <div>
+                <div class="panel-kicker">70-SUBMISSION TRAJECTORY &middot; SWERV_WRAPPER (45 NM, 24 H)</div>
+                <h3 class="panel-title">Closed-Loop Evolution Past Commercial Signoff</h3>
+              </div>
+            </div>
+            <div id="chart-evo" class="echart-box" style="height:260px;"></div>
+            <div class="ms-row" id="milestone-buttons"></div>
+            <div class="ms-detail" id="evo-detail"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 02 · RSI: ACCUMULATING EXPERIENCE ACROSS CHIPS                      -->
+    <!-- =================================================================== -->
+    <section id="rsi" class="section section-alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num">02 &mdash; RECURSIVE SELF-IMPROVEMENT (RSI)</div>
+          <h2>Experience compounds across chips&mdash;cutting unseen DRC by 99.5% with zero forgetting.</h2>
+          <p>
+            Across five sequential 45 nm designs, the agent continually refines a shared scaffold&mdash;its C++ tool codebase and distilled SKILL.md guide.
+            Transferred to unseen chips, that scaffold collapses initial DRC and reaches full commercial dominance 1.81&times; faster than commercial runtime.
+          </p>
+        </div>
+
+        <!-- Minimalist Sequential Stage Stepper -->
+        <div class="stepper">
+          <div class="step-node"><span class="step-v">v1</span><strong>bp_fe</strong><small>Base C++ flow</small></div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step-node"><span class="step-v">v2</span><strong>bp_be</strong><small>Timing + CTS</small></div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step-node"><span class="step-v">v3</span><strong>bp_multi</strong><small>Congestion opt</small></div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step-node"><span class="step-v">v4</span><strong>black_parrot</strong><small>Useful skew</small></div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step-node step-node-hi"><span class="step-v">v5</span><strong>ariane133</strong><small>Bus SRAM banking</small></div>
+          <div class="step-arrow">&rarr;</div>
+          <div class="step-node step-node-target"><span class="step-v">Unseen</span><strong>ariane136 &amp; swerv</strong><small>4 h warm-start</small></div>
+        </div>
+
+        <!-- Paired ECharts: Zero-Shot DRC Cliff + 4h Runtime Race -->
+        <div class="two-charts">
+          <div class="panel">
+            <div class="panel-kicker">ZERO-SHOT TRANSFER ON UNSEEN ARIANE136</div>
+            <h3 class="panel-title">Initial DRC Drops 99.5% (33,346 &rarr; 170)</h3>
+            <div id="chart-rsi-drc" class="echart-box" style="height:240px;"></div>
+            <p class="panel-note">Bus-driven SRAM banking learned on ariane133 transfers zero-shot without LLM calls, then reaches 0 DRC &amp; R=1 in 71.9 min of warm-start adaptation.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-kicker">4-HOUR WARM-START VS. COMMERCIAL RUNTIME</div>
+            <h3 class="panel-title">1.81&times; Faster Than Commercial on ariane136</h3>
+            <div id="chart-rsi-time" class="echart-box" style="height:240px;"></div>
+            <p class="panel-note">Starting from scratch (v0) fails to dominate within 4 h on both unseen chips; warm-start (M5) closes ariane136 in 71.9 min vs. 130.2 min commercial.</p>
+          </div>
+        </div>
+
+        <div class="hairline-note">
+          <span class="emerald-dot"></span>
+          <strong>Zero catastrophic forgetting:</strong> Rerunning all five snapshots (v1&ndash;v5) on the initial chip bp_fe without LLM calls preserves 0 DRC and full commercial dominance (R=1) at ~10&times; faster runtime than the commercial flow.
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 03 · TRANSFER TO OPEN-WEIGHT / DOMESTIC MODELS                      -->
+    <!-- =================================================================== -->
+    <section id="transfer" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num">03 &mdash; OPEN-WEIGHT TRANSFER</div>
+          <h2>Frontier scaffolds lift open-weight models from zero legal layouts to matching commercial EDA.</h2>
+          <p>
+            Cold from scratch, all five locally deployable open-weight models fail to produce a legal layout on either held-out chip.
+            Transferring GPT-6.3-Astra&rsquo;s v5 codebase and SKILL.md unlocks 0-DRC layouts across all five models on ariane136&mdash;with MiniMax-M4 (79.5) surpassing the commercial baseline (72.7).
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-top">
+            <div>
+              <div class="panel-kicker">POOLED PAIRWISE SCORE (0&ndash;100) ACROSS ARIANE136 &amp; SWERV_WRAPPER</div>
+              <h3 class="panel-title">Impact of Transferring Tool Codebase vs. Codebase + SKILL.md</h3>
+            </div>
+            <div class="seg" id="lb-toggle">
+              <button class="seg-btn active" data-group="skill">Codebase + Skill</button>
+              <button class="seg-btn" data-group="noskill">Codebase Only</button>
+            </div>
+          </div>
+
+          <div id="chart-transfer" class="echart-box" style="height:280px;"></div>
+
+          <div class="table-wrap" style="margin-top:20px;">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>Model / Reference</th>
+                  <th style="min-width:155px;">Pooled Score</th>
+                  <th class="num">ariane136 DRC</th>
+                  <th class="num">Setup (ns)</th>
+                  <th class="num">Power (mW)</th>
+                  <th class="num">swerv DRC</th>
+                  <th class="num">Setup (ns)</th>
+                  <th class="num">Power (mW)</th>
+                </tr>
+              </thead>
+              <tbody id="lb-tbody"></tbody>
+            </table>
+          </div>
+          <p class="panel-note">
+            Score = 100W/22 across 22 pairwise matchups over both chips: fewer DRC violations wins immediately; when both are 0-DRC, higher setup WNS and lower power each count as 0.5 wins.
+          </p>
+        </div>
+
+        <div class="privacy-strip">
+          <div class="panel-kicker">PRIVACY-PRESERVING PATH FOR SEMICONDUCTOR TEAMS</div>
+          <p>
+            Chipmakers cannot upload proprietary RTL or PDKs to external frontier APIs. Because scaffolds accumulated on public open-source designs transfer cleanly to locally hosted open-weight models, organizations can distill tooling publicly and run strictly on-premise for confidential silicon.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 04 · BEYOND 2D: ISPD 2026 & FACE-TO-FACE 3D-ICs                     -->
+    <!-- =================================================================== -->
+    <section id="frontier" class="section section-alt">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num">04 &mdash; CONTESTS &amp; 3D-IC FRONTIER</div>
+          <h2>Sweeping human champions in ISPD 2026 and cutting 3D-IC footprint by ~40%.</h2>
+          <p>
+            The same closed-loop paradigm generalizes beyond fixed 2D benchmarks to an official timing-optimization contest and 7 nm face-to-face 3D stacking.
+          </p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-top">
+            <div class="seg" id="beyond-toggle">
+              <button class="seg-btn active" data-tab="ispd">ISPD 2026 Contest (12 / 12)</button>
+              <button class="seg-btn" data-tab="threed">Face-to-Face 3D-ICs (8 / 8)</button>
+            </div>
+            <div class="panel-kicker" id="beyond-meta">8 H BUILD &middot; SINGLE GENERALIZING OPTIMIZER</div>
+          </div>
+
+          <div id="tab-ispd" class="tab-pane active">
+            <p class="tab-desc">
+              Using only 8 public benchmarks in 8 hours, GPT-6.3-Astra builds a single post-placement optimizer that beats both the RSZ baseline and the human champion on all 12 official benchmarks&mdash;lifting total weighted score from 1,438.06 to 1,558.95, with 51.8% of the gain coming from 4 unseen hidden benchmarks up to 1.545M cells.
+            </p>
+            <div id="chart-ispd" class="echart-box" style="height:270px;"></div>
+            <div class="table-wrap" style="margin-top:16px;">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>ISPD 2026 Benchmark</th>
+                    <th class="num">Baseline (RSZ)</th>
+                    <th class="num">Human Winner</th>
+                    <th class="num">GPT-6.3-Astra</th>
+                    <th class="num">&Delta; vs. Winner</th>
+                  </tr>
+                </thead>
+                <tbody id="ispd-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tab-threed" class="tab-pane">
+            <p class="tab-desc">
+              On a 17-layer 7 nm ASAP7 face-to-face hybrid-bonding stack across 5 chips, all 8 layouts pass all 14 verification checks with 39.4&ndash;40.0% smaller per-die footprint than 2D commercial baselines. Five of eight match or beat commercial 2D in setup timing, power, and wirelength (while 7/8 still retain negative setup slack, leaving clear headroom for future 3D work).
+            </p>
+            <div id="chart-3d" class="echart-box" style="height:270px;"></div>
+            <div class="table-wrap" style="margin-top:16px;">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>Design (Tclk, Macros)</th>
+                    <th>Method</th>
+                    <th class="num">Setup (ns)</th>
+                    <th class="num">Hold (ns)</th>
+                    <th class="num">Power (mW)</th>
+                    <th class="num">Per-Die (&mu;m&sup2;)</th>
+                    <th class="num">rWL (mm)</th>
+                  </tr>
+                </thead>
+                <tbody id="threed-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAKEAWAYS & OUTLOOK                                                 -->
+    <!-- =================================================================== -->
+    <section id="takeaways" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-num">TAKEAWAYS &amp; OUTLOOK</div>
+          <h2>Four insights&mdash;and why RSI for Industrial Design is next.</h2>
+        </div>
+
+        <div class="tk-grid">
+          <div class="tk-col">
+            <div class="tk-idx">01</div>
+            <h3>From Scratch &gt; Mature EDA Tools</h3>
+            <p>Providing basic C++ tooling to write algorithms from zero outperforms giving the agent mature open-source or commercial EDA tools.</p>
+          </div>
+          <div class="tk-col">
+            <div class="tk-idx">02</div>
+            <h3>Private Silicon, Public Scaffolds</h3>
+            <p>Scaffolds learned on open-source chips transfer cleanly to local open-weight models, addressing data-confidentiality barriers in industry.</p>
+          </div>
+          <div class="tk-col">
+            <div class="tk-idx">03</div>
+            <h3>Emergent Physical-Design Insight</h3>
+            <p>Agent layouts show genuine architectural structure&mdash;bus-aligned SRAM banking, shift-left congestion feedback, and cross-stage co-optimization.</p>
+          </div>
+          <div class="tk-col">
+            <div class="tk-idx">04</div>
+            <h3>Frontier Lead &amp; Open-Model Headroom</h3>
+            <p>GPT-6.3-Astra is decisive for cold synthesis; open-weight models still lag without scaffolds, pointing to huge upside in domain training.</p>
+          </div>
+        </div>
+
+        <div class="outlook-box">
+          <div>
+            <div class="panel-kicker">WHAT&rsquo;S NEXT</div>
+            <h3>Standardized Benchmarks, Training Environments &amp; RSI for Industrial Design</h3>
+            <p>We will release standardized EDA agent benchmarks and training environments to push Recursive Self-Improvement into physical industrial engineering.</p>
+          </div>
+          <a class="btn btn-light" href="https://github.com/lamda-bbo/Agentic-EDA" target="_blank" rel="noopener">Explore GitHub &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- CITATION                                                            -->
+    <!-- =================================================================== -->
+    <section id="citation" class="section section-alt">
+      <div class="container cit-grid">
+        <div>
+          <div class="sec-num">CITATION</div>
+          <h2 class="cit-title">Authors &amp; BibTeX</h2>
+          <p class="cit-authors">
+            Ming Chen<sup>1,2,&ddagger;</sup>, Chengrui Gao<sup>1,2,&ddagger;</sup>, Rong-Xi Tan<sup>1,2,&ddagger;,&dagger;</sup>, Peng Xie<sup>1,2,&ddagger;</sup>,
+            Ruo-Tong Chen<sup>1,2</sup>, Xi Lin<sup>1,2</sup>, Haoyuan Xu<sup>1,2</sup>, Haopu Shang<sup>1,2</sup>,
+            Siyuan Xu<sup>3</sup>, Mingxuan Yuan<sup>3</sup>, Ke Xue<sup>1,2,*</sup>, Chao Qian<sup>1,2,*</sup>
+          </p>
+          <p class="cit-affils">
+            <sup>1</sup>State Key Laboratory of Novel Software Technology, Nanjing University &middot;
+            <sup>2</sup>School of Artificial Intelligence, Nanjing University &middot;
+            <sup>3</sup>Huawei Noah&rsquo;s Ark Lab
+          </p>
+          <p class="cit-notes">
+            <sup>&ddagger;</sup>Equal Contribution &middot; <sup>&dagger;</sup>Technical Lead &middot; <sup>*</sup>Corresponding Authors
+          </p>
+        </div>
+
+        <div class="bib-card">
+          <div class="bib-head">
+            <span>BIBTEX</span>
+            <button class="copy-btn" id="copy-bib-btn" type="button">Copy</button>
+          </div>
+          <pre id="bibtex-code">@article{chen2026agenticeda,
+  title={LLM Agents Can Beat Commercial EDA Tool from Scratch},
+  author={Chen, Ming and Gao, Chengrui and Tan, Rong-Xi and Xie, Peng and
+          Chen, Ruo-Tong and Lin, Xi and Xu, Haoyuan and Shang, Haopu and
+          Xu, Siyuan and Yuan, Mingxuan and Xue, Ke and Qian, Chao},
+  journal={arXiv preprint},
+  year={2026}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Agentic EDA from Scratch &middot; LAMDA (Nanjing University) &amp; Huawei Noah&rsquo;s Ark Lab</span>
+      <div class="footer-links">
+        <a href="https://github.com/lamda-bbo/Agentic-EDA" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/lamda-bbo/Agentic-EDA/blob/main/paper/Agentic-EDA.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="die-lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lb-caption">Silicon Die Layout</span>
+        <button id="lb-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <img id="lb-img" alt="Zoomed layout" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
