@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Automated unit, syntax-compilation, integrity, and negative security tests."""
 from __future__ import annotations
+import importlib.util
+import tempfile
 
 import io
 import json
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -333,6 +334,42 @@ endmodule
             self.assertIn(needle, results_md, f"Missing expected disclosure/metric {needle!r} in RESULTS.md")
         self.assertNotIn("$1.", readme, "Avoid GitHub-fragile inline LaTeX math in README.md")
         self.assertNotIn("$1.", results_md, "Avoid GitHub-fragile inline LaTeX math in RESULTS.md")
+
+
+    def test_smoke_ng45_manifests_and_guards(self) -> None:
+        smoke_dir = ROOT / "examples/smoke_ng45"
+        script = smoke_dir / "prepare_smoke.py"
+        spec = importlib.util.spec_from_file_location("prepare_smoke", script)
+        mod = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(mod)
+
+        # Platform manifest: exactly 16 unique valid entries including pdn.tcl, make_tracks.tcl, LICENSE, README.md
+        plat = mod.load_manifest(smoke_dir / "PLATFORM.sha256")
+        self.assertEqual(len(plat), 16)
+        self.assertEqual({rel for _, rel in plat}, set(mod.EXPECTED_PLATFORM_FILES))
+        self.assertEqual(mod.UPSTREAM_RENAME.get("pdn.tcl"), "grid_strategy-M1-M4-M7.tcl")
+
+        # Inputs manifest: exactly 4 unique valid entries per case
+        inputs = mod.load_manifest(smoke_dir / "INPUTS.sha256")
+        self.assertEqual(len(inputs), 8)
+        for case_name in ("bank4", "bank19"):
+            case_files = [rel for _, rel in inputs if rel.startswith(f"{case_name}/DATA/")]
+            self.assertEqual(len(case_files), 4)
+
+        # Default --work-dir must live inside gitignored build/
+        src = script.read_text(encoding="utf-8")
+        self.assertIn('default=Path("build/smoke_ng45")', src)
+        self.assertNotIn("--skip-hash-check", src)
+
+        # Safety guard: refuse to overwrite existing seed/ unless --force is passed
+        with tempfile.TemporaryDirectory() as td:
+            seed = Path(td) / "seed"
+            seed.mkdir()
+            with self.assertRaises(FileExistsError):
+                mod.ensure_writable_target(seed, force=False, label="seed directory")
+            mod.ensure_writable_target(seed, force=True, label="seed directory")
+            self.assertFalse(seed.exists())
 
 
 if __name__ == "__main__":

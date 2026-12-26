@@ -19,6 +19,7 @@ This release accompanies the paper *"LLM Agents Can Beat Commercial EDA Tool fro
 5. **Experiment Scripts, Verification Utilities & Abstract Signoff Interface (`experiments/`, `verification/`, `results/`, `scripts/`)**:
    - Sanitized scripts across Sections 4.2–4.5 (OpenROAD 26Q4 baseline runner, final-artifact verifier, commercial sweep profiles & analyzer, logic-resynthesis lock structural pre-check, OpenROAD C++ diff analyzer, continual-development zero-shot evaluator, static audit, comment-stripped Raw-Code builder, open-weight workspace stager, ISPD 2026 runner & scorer, and face-to-face 3D 14-gate specification & Pareto scorer).
    - Clean `SignoffBackend` protocol (`verification/backends/interface.py`) plus an OpenROAD open-source DEF sanity-check adapter.
+   - Self-contained NG45 smoke quickstart (`examples/smoke_ng45/`): script and SHA-256 manifests only (no PDK files or pre-generated layouts bundled).
 
 ## What Is Explicitly Excluded
 

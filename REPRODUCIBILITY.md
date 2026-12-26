@@ -53,7 +53,12 @@
        "die_um": [0.0, 0.0, 647.14, 596.4]
      }
      ```
-     See `solver/v5/README.md` for full details (and `solver/v5/tools/smoke.py` for generating synthetic test cases from an existing `DATA/` directory).
+     For a self-contained quickstart that prepares ready-to-run 4-bank and 19-bank synthetic inputs locally (fetching 16 pinned public Open3DBench NG45 files, mapping `grid_strategy-M1-M4-M7.tcl` to `pdn.tcl`, and verifying SHA-256 digests), run the preparation script below and follow the printed solver + check commands in [`examples/smoke_ng45/README.md`](examples/smoke_ng45/README.md):
+     ```bash
+     # Prepares inputs only; see examples/smoke_ng45/README.md for the next-step solver & check commands
+     python3 -B examples/smoke_ng45/prepare_smoke.py --work-dir /tmp/smoke_ng45
+     ```
+     **Key geometry & input assumptions** (see `solver/v5/README.md` for full details): `solver/v5` expects an uncompressed floorplan `input.def` matching the flattened structural Verilog, single-height rectangular site rows, fixed signal I/O pins, explicit numeric single-clock SDC (no Tcl expressions), and a 10-metal Nangate45 stack with M1 standard-cell pin access, M3 SRAM signal pins on the left or right edge of each macro (preserving the horizontal pin-access axis), and M4 SRAM power bars.
    - **ISPD 2026 Million-Gate Timing Optimizer** (requires `g++` with C++20 & OpenMP, x86-64-v3 CPU; note `eval_one_design.py` is a convenience runner and does not enforce the official 5 h per-design execution cap or external physical/CEC checks):
      ```bash
      cd experiments/human_experts_and_open_challenges/ispd2026/solver

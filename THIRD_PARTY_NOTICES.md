@@ -13,7 +13,7 @@ This repository **does not redistribute** proprietary commercial EDA software, c
 Users wishing to re-evaluate the released final layouts or re-run the experiment harnesses should obtain the corresponding upstream assets directly under their respective licenses:
 
 1. **OpenROAD-flow-scripts (ORFS)** (`The-OpenROAD-Project/OpenROAD-flow-scripts`) — 2D RISC-V RTL/netlist benchmarks (`bp_fe`, `bp_be`, `swerv_wrapper`, `black_parrot`, `bp_multi`, `ariane133`, `ariane136`) across Nangate45 and ASAP7. Note that the 14 final `.def`/`.v` designs distributed via GitHub Releases are derived from these benchmark netlists and remain subject to upstream benchmark terms rather than the MIT source code license.
-2. **Nangate45 Platform** (via `The-OpenROAD-Project/OpenROAD-flow-scripts`) — Apache-2.0 License.
+2. **Nangate45 Platform** (via `lamda-bbo/Open3DBench` commit `e6d23148beed101b7741960f8aa967544259b0df` / `The-OpenROAD-Project/OpenROAD-flow-scripts`) — the pinned platform directory ships under Apache-2.0 (`PDKv1.3_v2010_12.Apache.CCL`); individual components (originating from Si2 / Nangate Open Cell Library, FreePDK45, and FakeRAM45 macro views) retain their original copyright and trademark notices. Files downloaded locally by `examples/smoke_ng45/prepare_smoke.py` preserve the upstream `LICENSE`, `README.md`, and original file headers and remain outside this repository's MIT license.
 3. **ASAP7 Predictive 7nm PDK** (`The-OpenROAD-Project/asap7`) — BSD-3-Clause License.
 4. **OpenROAD** (`The-OpenROAD-Project/OpenROAD`) — BSD-3-Clause License.
 5. **ISPD 2026 Contest Benchmarks & Evaluation Suite** (`ABKGroup/ISPD26-Contest`) — BSD-3-Clause License (see `LICENSES/ISPD26-Contest-BSD-3-Clause.txt`).

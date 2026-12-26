@@ -202,6 +202,9 @@ python3 verification/common/static_audit.py solver/v5
 # Recompute 3D-IC Pareto comparison from recorded per-run qualification flags
 python3 experiments/human_experts_and_open_challenges/cu3d/evaluate_3d_protocol.py
 
+# Prepare self-contained 4-bank / 19-bank NG45 smoke inputs (see examples/smoke_ng45/README.md)
+python3 -B examples/smoke_ng45/prepare_smoke.py --work-dir /tmp/smoke_ng45
+
 # Run the evolved v5 physical design tool (Linux/WSL2, g++ C++17, Python 3.10+)
 bash solver/v5/run_pnr.sh /path/to/DATA /path/to/OUT
 
@@ -225,6 +228,7 @@ bash run.sh <input_dir> <platform_dir> <output_dir> <top_module>
 ├── assets/                                         # Paper figures and local SVG badges
 ├── artifacts/                                      # Release v1.0.0 manifest.json and SHA-256 checksums
 ├── solver/v5/                                      # Evolved C++17/Python physical design tool (135 files, 12.6K C++ LOC)
+├── examples/smoke_ng45/                            # Script-only NG45 synthetic smoke quickstart (no PDKs bundled)
 ├── skills/eda-pnr-workflow/                        # Distilled engineering guide (SKILL.md)
 ├── experiments/
 │   ├── tool_comparison/                            # Section 4.2: final-layout evaluator and OpenROAD baseline runner
