@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "release_tag": "v1.1.0",
+  "scope": "Supplemental 45nm Nangate45 ariane136 industrial PDN & zero-defect verification case study (separate from the 14-design v1.0.0 main RQ1 release)",
+  "case_id": "ng45-ariane136-pg-industrial",
+  "files": {
+    "def": {
+      "filename": "ng45-ariane136-pg-industrial.def",
+      "asset": "ng45-ariane136-pg-industrial.def.gz",
+      "bytes": 188634112,
+      "sha256": "a870be46686b7e715da5a64dd855537ae90e048675dfcbe066af69fd28a5b341",
+      "gzip_bytes": 22341170,
+      "gzip_sha256": "7d92bed21e550d53637be3d51b6902298bbfa9dedb233bdfb8f65759fd61f858"
+    },
+    "v": {
+      "filename": "ng45-ariane136-pg-industrial.v",
+      "asset": "ng45-ariane136-pg-industrial.v.gz",
+      "bytes": 39419407,
+      "sha256": "128f62292c8953eee36783ed2e23400a5b997ff93b49b0a5a16077e53abde1ea",
+      "gzip_bytes": 2583181,
+      "gzip_sha256": "c53af79dc477067ea82408a1c4585167624a582db1cce26289cf8d25b3d67c64"
+    },
+    "trajectory": {
+      "filename": "ng45-ariane136-pg-industrial.trajectory.sanitized.jsonl",
+      "asset": "ng45-ariane136-pg-industrial.trajectory.sanitized.jsonl.gz",
+      "bytes": 2515019,
+      "sha256": "d86b23c29edb27d097d57a99011286e8b5bef9fc4fb389ed858564363972a442",
+      "gzip_bytes": 474437,
+      "gzip_sha256": "d276eeb690efc00a9bae92ddf7f01c3ce87058837a8c94ed7cabbcb408a23a09"
+    }
+  }
+}
